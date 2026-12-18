@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KwaraWatch - Civic Issue Reporting for Ilorin, Kwara State">
+    <title>KwaraWatch</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#2E7D32">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Offline Indicator -->
+    <div id="offline-indicator" class="offline-indicator hidden">
+        <span class="indicator-icon">📶</span>
+        <span class="indicator-text">Offline mode</span>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="app-title">KwaraWatch</h1>
+            <nav class="main-nav">
+                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-view="home">Report</a></li>
+                    <li><a href="#" class="nav-link" data-view="queue">Queue</a></li>
+                    <li><a href="#" class="nav-link" data-view="whatsapp">WhatsApp Bot</a></li>
+                    <li><a href="#" class="nav-link" data-view="dashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- Home View - Issue Reporting Form -->
+        <section id="home-view" class="view active">
+            <div class="container">
+                <h2>Report an Issue</h2>
+                <form id="issue-form" class="issue-form">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Roads">Roads</option>
+                            <option value="Drainage">Drainage</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water Supply">Water Supply</option>
+                            <option value="Waste Management">Waste Management</option>
+                            <option value="Health Facility">Health Facility</option>
+                            <option value="Education Facility">Education Facility</option>
+                            <option value="Security">Security</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lga">LGA (Ilorin)</label>
+                        <select id="lga" name="lga" required>
+        <!-- Queue View - Saved Reports -->
+        <section id="queue-view" class="view hidden">
+            <div class="container">
+                <h2>Saved Reports</h2>
+                <div id="saved-reports-list" class="reports-list">
+                    <!-- Reports will be dynamically inserted here -->
+                    <p class="empty-message">No saved reports. Reports you save while offline will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WhatsApp Bot Simulator View -->
+        <section id="whatsapp-view" class="view hidden">
+            <div class="container">
+                <h2>WhatsApp Bot Simulator</h2>
+                <div class="whatsapp-simulator">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message received">
+                                <div class="message-content">
+                                    Hello! I'm the KwaraWatch WhatsApp bot. How can I help you today?
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                            <div class="message received">
+                                <div class="message-content">
+                                    You can send "REPORT" to submit a new issue, or "STATUS [ticket-id]" to check an issue status.
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chat-input" placeholder="Type a message...">
+                            <button id="send-message-btn" class="btn btn-send">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view hidden">
+            <div class="container">
+                <h2>Governance Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Total Issues</h3>
+                        <p id="total-issues" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending</h3>
+                        <p id="pending-issues" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>In Progress</h3>
+                        <p id="progress-issues" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Resolved</h3>
+                        <p id="resolved-issues" class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Issues by LGA</h3>
+                    <div id="lga-chart" class="chart">
+                        <!-- Chart will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="recent-reports">
+                    <h3>Recent Reports</h3>
+                    <table id="recent-reports-table" class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category</th>
+                                <th>LGA</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Sample data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container">
+            <p>&copy; 2026 KwaraWatch. Made with ❤️ for Ilorin, Kwara State.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/components/offline-indicator.js"></script>
+    <script src="js/modules/storage-manager.js"></script>
+    <script src="js/modules/form-handler.js"></script>
+    <script src="js/modules/whatsapp-sender.js"></script>
+    <script src="js/components/whatsapp-chat.js"></script>
+    <script src="js/modules/dashboard-data.js"></script>
+    <script src="js/views/home-view.js"></script>
+    <script src="js/views/queue-view.js"></script>
+    <script src="js/views/whatsapp-view.js"></script>
+    <script src="js/views/dashboard-view.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
