@@ -20,39 +20,21 @@
 </head>
 <body>
     <!-- Offline Indicator -->
-    <div id="offline-indicator" class="offline-indicator hidden">
+    <div id="offline-indicator" class="offline-indicator hidden" role="alert" aria-live="polite">
         <span class="indicator-icon">📶</span>
         <span class="indicator-text">Offline mode</span>
     </div>
-
-    <!-- Header -->
-    <header class="app-header">
-        <div class="header-content">
-            <h1 class="app-title">KwaraWatch</h1>
-            <nav class="main-nav">
-                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
-                <ul id="nav-menu" class="nav-menu">
-                    <li><a href="#" class="nav-link active" data-view="home">Report</a></li>
-                    <li><a href="#" class="nav-link" data-view="queue">Queue</a></li>
-                    <li><a href="#" class="nav-link" data-view="whatsapp">WhatsApp Bot</a></li>
-                    <li><a href="#" class="nav-link" data-view="dashboard">Dashboard</a></li>
-                    <li><a href="admin.html" class="nav-link" target="_blank">Admin</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
     <!-- Main Content -->
-    <main id="main-content" class="main-content">
+    <main id="main-content" class="main-content" role="main">
         <!-- Home View - Issue Reporting Form -->
         <section id="home-view" class="view active">
             <div class="container">
-                <h2>Report an Issue</h2>
-                <form id="issue-form" class="issue-form">
+                <h2>Report Civic Issue</h2>
+                <form id="issue-form" class="issue-form" novalidate>
                     <div class="form-group">
                         <label for="category">Category</label>
                         <select id="category" name="category" required>
-                            <option value="">Select a category</option>
+                            <option value="">Select category</option>
                             <option value="Roads">Roads</option>
                             <option value="Drainage">Drainage</option>
                             <option value="Electricity">Electricity</option>
@@ -87,7 +69,7 @@
                             <option value="Patigi">Patigi</option>
                         </select>
                     </div>
-
+                    
                     <div class="form-group">
                         <label for="urgency">Urgency</label>
                         <select id="urgency" name="urgency" required>
@@ -104,7 +86,7 @@
                         <label for="location">Location</label>
                         <div class="location-controls">
                             <button type="button" id="get-location-btn" class="btn btn-secondary">Pin My Current Location</button>
-                            <span id="location-status" class="location-status">No location pinned</span>
+                            <span id="location-status" class="location-status" aria-live="polite">No location pinned</span>
                             <div id="map-preview-container"></div>
                             <input type="hidden" id="latitude" name="latitude">
                             <input type="hidden" id="longitude" name="longitude">
@@ -114,48 +96,8 @@
                     <!-- Photo Upload Section -->
                     <div class="form-group">
                         <label for="photo-upload">Photo (Optional)</label>
-                        <input type="file" id="photo-upload" name="photo" accept="image/*" capture="environment">
-                        <div id="photo-preview-container"></div>
-                        <input type="hidden" id="photo-data" name="photoData">
-                        <button type="button" id="clear-photo-btn" class="btn btn-secondary" style="margin-top: 10px; display: none;">Clear Photo</button>
-                    </div>
-                    <div class="form-group">
-                        <label for="urgency">Urgency</label>
-                        <select id="urgency" name="urgency" required>
-                            <option value="">Select urgency level</option>
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="High">High</option>
-                            <option value="Critical">Critical</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="urgency">Urgency</label>
-                        <select id="urgency" name="urgency" required>
-                            <option value="">Select urgency level</option>
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="High">High</option>
-                            <option value="Critical">Critical</option>
-                        </select>
-                    </div>
-
-                    <!-- Location Section -->
-                    <div class="form-group">
-                        <label for="location">Location</label>
-                        <div class="location-controls">
-                            <button type="button" id="get-location-btn" class="btn btn-secondary">Pin My Current Location</button>
-                            <span id="location-status" class="location-status">No location pinned</span>
-                            <div id="map-preview-container"></div>
-                            <input type="hidden" id="latitude" name="latitude">
-                            <input type="hidden" id="longitude" name="longitude">
-                        </div>
-                    </div>
-
-                    <!-- Photo Upload Section -->
-                    <div class="form-group">
-                        <label for="photo-upload">Photo (Optional)</label>
-                        <input type="file" id="photo-upload" name="photo" accept="image/*" capture="environment">
+                        <input type="file" id="photo-upload" name="photo" accept="image/*" capture="environment" aria-describedby="photo-help">
+                        <small id="photo-help" class="form-text">Max size 5MB. Supported formats: JPG, PNG</small>
                         <div id="photo-preview-container"></div>
                         <input type="hidden" id="photo-data" name="photoData">
                         <button type="button" id="clear-photo-btn" class="btn btn-secondary" style="margin-top: 10px; display: none;">Clear Photo</button>
@@ -170,11 +112,14 @@
                         <button type="submit" class="btn btn-primary">Save Report</button>
                         <button type="reset" class="btn btn-secondary">Clear Form</button>
                     </div>
+                </form>
+            </div>
+        </section>
         <!-- Queue View - Saved Reports -->
         <section id="queue-view" class="view hidden">
             <div class="container">
                 <h2>Saved Reports</h2>
-                <div id="saved-reports-list" class="reports-list">
+                <div id="saved-reports-list" class="reports-list" role="region" aria-live="polite">
                     <!-- Reports will be dynamically inserted here -->
                     <p class="empty-message">No saved reports. Reports you save while offline will appear here.</p>
                 </div>
@@ -187,7 +132,7 @@
                 <h2>WhatsApp Bot Simulator</h2>
                 <div class="whatsapp-simulator">
                     <div class="chat-container">
-                        <div class="chat-messages" id="chat-messages">
+                        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
                             <div class="message received">
                                 <div class="message-content">
                                     Hello! I'm the KwaraWatch WhatsApp bot. How can I help you today?
@@ -202,6 +147,7 @@
                             </div>
                         </div>
                         <div class="chat-input-container">
+                            <label for="chat-input" class="sr-only">Type your message</label>
                             <input type="text" id="chat-input" placeholder="Type a message...">
                             <button id="send-message-btn" class="btn btn-send">Send</button>
                         </div>
@@ -209,17 +155,7 @@
                 </div>
             </div>
         </section>
-                </form>
-            </div>
-        </section>
-                            <option value="Ekiti">Ekiti</option>
-                            <option value="Ifelodun">Ifelodun</option>
-                            <option value="Ilorin East">Ilorin East</option>
-                            <option value="Ilorin South">Ilorin South</option>
-                            <option value="Ilorin West">Ilorin West</option>
-                            <option value="Irepodun">Irepodun</option>
-                            <option value="Isin">Isin</option>
-                            <option value="Kaiama">Kaiama</option>
+
         <!-- Dashboard View -->
         <section id="dashboard-view" class="view hidden">
             <div class="container">
@@ -245,21 +181,32 @@
 
                 <div class="chart-container">
                     <h3>Issues by LGA</h3>
-                    <div id="lga-chart" class="chart">
+                    <div id="lga-chart" class="chart" role="img" aria-label="Chart showing issues distribution by Local Government Area">
                         <!-- Chart will be rendered here -->
                     </div>
                 </div>
 
                 <div class="recent-reports">
                     <h3>Recent Reports</h3>
-                    <table id="recent-reports-table" class="reports-table">
+                    <table id="recent-reports-table" class="reports-table" aria-live="polite">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Category</th>
-                                <th>LGA</th>
-                                <th>Date</th>
-                                <th>Status</th>
+                                <th scope="col">ID</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">LGA</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Reports will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <!-- Footer -->
     <footer class="app-footer">
         <div class="container">
@@ -281,20 +228,3 @@
     <script src="js/app.js"></script>
 </body>
 </html>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Sample data will be inserted here -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </main>
-                            <option value="Moro">Moro</option>
-                            <option value="Offa">Offa</option>
-                            <option value="Oke-Ero">Oke-Ero</option>
-                            <option value="Oyun">Oyun</option>
-                            <option value="Patigi">Patigi</option>
-                        </select>
-                    </div>
