@@ -146,3 +146,67 @@ This prototype was built for a hackathon focused on Governance & Impact themes. 
 ---
 
 Made with ❤️ for Ilorin, Kwara State
+
+## Enhanced Features
+
+### Extended LGA Coverage
+The app now supports all 16 Kwara State LGAs:
+- Asa, Baruten, Edu, Ekiti, Ifelodun, Ilorin East, Ilorin South, Ilorin West
+- Irepodun, Isin, Kaiama, Moro, Offa, Oke-Ero, Oyun, Patigi
+
+### Geolocation Integration
+- "Pin My Current Location" button uses device geolocation
+- Creates clickable Google Maps links
+- Stores latitude/longitude coordinates
+
+### Photo Upload Capability
+- Camera capture and file upload support
+- Canvas-based compression
+- Base64 encoding for storage
+
+### Cloud Synchronization
+- Firebase Firestore integration with localStorage fallback
+- Offline-first approach
+- Auto-sync queued reports when online
+
+### Admin Dashboard
+- Secure login system
+- Comprehensive filtering
+- Status updates and department escalation
+- WhatsApp escalation buttons
+
+### WhatsApp Bot Backend
+- Node.js/Express server for Twilio WhatsApp Sandbox
+- Parses structured messages
+- Generates tracking IDs
+- Saves reports to Firestore
+
+## Usage
+
+### Resident Workflow
+1. Report issues with location and photos
+2. View saved reports in the Queue
+3. Share via WhatsApp
+4. Test WhatsApp Bot simulator
+5. View governance dashboard
+
+### Admin Workflow
+1. Login to admin dashboard
+2. Filter and manage reports
+3. Update statuses
+4. Escalate to departments via WhatsApp
+
+### WhatsApp Bot Workflow
+1. Users send structured messages
+2. Bot responds with tracking ID
+3. Reports saved to database
+4. Users can check status with tracking ID
+
+## Deployment
+
+Static files deploy to GitHub Pages/Netlify.
+Node.js bot deploys to any Node hosting platform.
+
+---
+
+Made with ❤️ for Kwara State, Nigeria

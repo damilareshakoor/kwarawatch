@@ -60,17 +60,25 @@ const QueueView = {
     const reportDiv = document.createElement('div');
     reportDiv.className = 'report-item';
     
-    const date = new Date(report.timestamp).toLocaleDateString();
+    const date = report.timestamp ? new Date(report.timestamp).toLocaleDateString() : 'Unknown';
+    
+    // Create location link if coordinates exist
+    let locationHtml = '';
+    if (report.latitude && report.longitude) {
+      locationHtml = `<a href="https://maps.google.com/?q=${report.latitude},${report.longitude}" target="_blank">View on Map</a>`;
+    }
     
     reportDiv.innerHTML = `
       <div class="report-header">
         <span class="report-category">${report.category}</span>
         <span class="report-lga">${report.lga}</span>
       </div>
+      ${report.photoData ? `<div class="report-photo"><img src="${report.photoData}" alt="Report photo" style="max-width: 200px; max-height: 200px;"></div>` : ''}
       <div class="report-description">${report.description}</div>
       <div class="report-meta">
         <span>Urgency: ${report.urgency}</span>
         <span>${date}</span>
+        <span>${locationHtml}</span>
       </div>
       <div class="report-actions">
         <button class="btn btn-primary send-whatsapp" data-id="${report.id}">

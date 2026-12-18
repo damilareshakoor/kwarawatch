@@ -20,7 +20,10 @@ const FormHandler = {
       category: formData.get('category'),
       lga: formData.get('lga'),
       urgency: formData.get('urgency'),
-      description: formData.get('description')
+      description: formData.get('description'),
+      latitude: formData.get('latitude'),
+      longitude: formData.get('longitude'),
+      photoData: formData.get('photoData')
     };
     
     // Validate form data
@@ -28,19 +31,29 @@ const FormHandler = {
       return;
     }
     
-    // Save report
-    const reportId = StorageManager.saveReport(report);
+    // Save report using CloudSync if available, otherwise use StorageManager
+    let savePromise;
+    if (typeof CloudSync !== 'undefined') {
+      savePromise = CloudSync.saveReport(report);
+    } else {
+      const reportId = StorageManager.saveReport(report);
+      savePromise = Promise.resolve({ localId: reportId, firestoreId: null });
+    }
     
-    if (reportId) {
+    savePromise.then(result => {
       // Show success message
       alert('Report saved successfully!');
       
-      // Reset form
+      // Reset form and HomeView
       this.form.reset();
-    } else {
+      if (typeof HomeView !== 'undefined' && HomeView.resetForm) {
+        HomeView.resetForm();
+      }
+    }).catch(error => {
       // Show error message
       alert('Error saving report. Please try again.');
-    }
+      console.error('Error saving report:', error);
+    });
   },
   
   validateForm(report) {

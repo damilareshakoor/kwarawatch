@@ -1,0 +1,54 @@
+                    <div class="form-group">
+                        <label for="lga">LGA</label>
+                        <select id="lga" name="lga" required>
+                            <option value="">Select LGA</option>
+                            <option value="Asa">Asa</option>
+                            <option value="Baruten">Baruten</option>
+                            <option value="Edu">Edu</option>
+                            <option value="Ekiti">Ekiti</option>
+                            <option value="Ifelodun">Ifelodun</option>
+                            <option value="Ilorin East">Ilorin East</option>
+                            <option value="Ilorin South">Ilorin South</option>
+                            <option value="Ilorin West">Ilorin West</option>
+                            <option value="Irepodun">Irepodun</option>
+                            <option value="Isin">Isin</option>
+                            <option value="Kaiama">Kaiama</option>
+                            <option value="Moro">Moro</option>
+                            <option value="Offa">Offa</option>
+                            <option value="Oke-Ero">Oke-Ero</option>
+                            <option value="Oyun">Oyun</option>
+                            <option value="Patigi">Patigi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgency">Urgency</label>
+                        <select id="urgency" name="urgency" required>
+                            <option value="">Select urgency level</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+
+                    <!-- Location Section -->
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <div class="location-controls">
+                            <button type="button" id="get-location-btn" class="btn btn-secondary">Pin My Current Location</button>
+                            <span id="location-status" class="location-status">No location pinned</span>
+                            <div id="map-preview-container"></div>
+                            <input type="hidden" id="latitude" name="latitude">
+                            <input type="hidden" id="longitude" name="longitude">
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload Section -->
+                    <div class="form-group">
+                        <label for="photo-upload">Photo (Optional)</label>
+                        <input type="file" id="photo-upload" name="photo" accept="image/*" capture="environment">
+                        <div id="photo-preview-container"></div>
+                        <input type="hidden" id="photo-data" name="photoData">
+                        <button type="button" id="clear-photo-btn" class="btn btn-secondary" style="margin-top: 10px; display: none;">Clear Photo</button>
+                    </div>
