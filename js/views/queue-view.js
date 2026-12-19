@@ -68,6 +68,10 @@ const QueueView = {
       locationHtml = `<a href="https://maps.google.com/?q=${report.latitude},${report.longitude}" target="_blank">View on Map</a>`;
     }
     
+    // Get department info if available
+    const departmentInfo = report.department ? `<span>Department: ${report.department}</span>` : '';
+    const statusInfo = report.status ? `<span>Status: ${report.status}</span>` : '';
+    
     reportDiv.innerHTML = `
       <div class="report-header">
         <span class="report-category">${report.category}</span>
@@ -79,10 +83,12 @@ const QueueView = {
         <span>Urgency: ${report.urgency}</span>
         <span>${date}</span>
         <span>${locationHtml}</span>
+        ${departmentInfo}
+        ${statusInfo}
       </div>
       <div class="report-actions">
         <button class="btn btn-primary send-whatsapp" data-id="${report.id}">
-          Send via WhatsApp
+          Escalate via WhatsApp
         </button>
         <button class="btn btn-secondary delete-report" data-id="${report.id}">
           Delete

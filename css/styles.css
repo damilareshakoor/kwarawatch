@@ -645,3 +645,51 @@ select:focus, textarea:focus, input:focus {
     margin-right: 0;
   }
 }
+
+/* Confirmation Receipt */
+.confirmation-receipt {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.confirmation-receipt h3 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+.receipt-details {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.receipt-details p {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+}
+
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.receipt-actions .btn {
+  margin: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .receipt-actions {
+    flex-direction: column;
+  }
+  
+  .receipt-actions .btn {
+    width: 100%;
+    margin: 0.25rem 0;
+  }
+}

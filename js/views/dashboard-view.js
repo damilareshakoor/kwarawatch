@@ -89,9 +89,11 @@ const DashboardView = {
     // Add each report as a row
     reports.forEach(report => {
       const row = document.createElement('tr');
+      // Add department info if available
+      const departmentInfo = report.department ? `<br><small>${report.department}</small>` : '';
       row.innerHTML = `
         <td>${report.id}</td>
-        <td>${report.category}</td>
+        <td>${report.category}${departmentInfo}</td>
         <td>${report.lga}</td>
         <td>${report.date}</td>
         <td><span class="status-badge ${DashboardData.getStatusClass(report.status)}">${report.status}</span></td>

@@ -15,14 +15,29 @@ const WhatsAppSender = {
   // Format the report message for WhatsApp
   formatReportMessage(report) {
     const date = new Date(report.timestamp).toLocaleDateString();
-    return `KWARAWATCH REPORT\n\n` +
-           `ID: ${report.id}\n` +
-           `Date: ${date}\n` +
-           `Category: ${report.category}\n` +
-           `LGA: ${report.lga}\n` +
-           `Urgency: ${report.urgency}\n\n` +
-           `Description:\n${report.description}\n\n` +
-           `Submitted via KwaraWatch`;
+    
+    // Build base message
+    let message = `KWARAWATCH REPORT\n\n` +
+                  `ID: ${report.id}\n` +
+                  `Date: ${date}\n` +
+                  `Category: ${report.category}\n` +
+                  `LGA: ${report.lga}\n` +
+                  `Urgency: ${report.urgency}\n`;
+    
+    // Add department info if available
+    if (report.department) {
+      message += `Department: ${report.department}\n`;
+    }
+    
+    // Add tracking ID if available
+    if (report.trackingId) {
+      message += `Tracking ID: ${report.trackingId}\n`;
+    }
+    
+    message += `\nDescription:\n${report.description}\n\n` +
+               `Submitted via KwaraWatch`;
+               
+    return message;
   },
   
   // Send a test message via WhatsApp (for simulator)

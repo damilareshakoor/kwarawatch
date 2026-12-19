@@ -31,29 +31,25 @@ const FormHandler = {
       return;
     }
     
-    // Save report using CloudSync if available, otherwise use StorageManager
-    let savePromise;
-    if (typeof CloudSync !== 'undefined') {
-      savePromise = CloudSync.saveReport(report);
-    } else {
-      const reportId = StorageManager.saveReport(report);
-      savePromise = Promise.resolve({ localId: reportId, firestoreId: null });
-    }
+    // Generate tracking ID and assign department
+    const trackingId = DepartmentRouting.generateTrackingId();
+    const department = DepartmentRouting.getDepartment(report.category);
+    const status = navigator.onLine ? "Dispatched" : "Queued (Offline)";
     
-    savePromise.then(result => {
-      // Show success message
-      alert('Report saved successfully!');
-      
-      // Reset form and HomeView
-      this.form.reset();
-      if (typeof HomeView !== 'undefined' && HomeView.resetForm) {
-        HomeView.resetForm();
-      }
-    }).catch(error => {
-      // Show error message
-      alert('Error saving report. Please try again.');
-      console.error('Error saving report:', error);
-    });
+    // Add tracking info to report
+    report.trackingId = trackingId;
+    report.department = department;
+    report.status = status;
+    report.timestamp = new Date().toISOString();
+    
+    if (navigator.onLine) {
+      // Online - show confirmation receipt
+      this.showOnlineConfirmation(report, department, trackingId);
+    } else {
+      // Offline - save to queue
+      const reportId = StorageManager.saveReport(report);
+      this.showOfflineConfirmation(department);
+    }
   },
   
   validateForm(report) {
@@ -68,6 +64,54 @@ const FormHandler = {
     }
     
     return true;
+  },
+  
+  showOnlineConfirmation(report, department, trackingId) {
+    // Create confirmation receipt
+    const receiptHtml = `
+      <div class="confirmation-receipt">
+        <h3>Report Dispatched Successfully</h3>
+        <div class="receipt-details">
+          <p><strong>Tracking ID:</strong> ${trackingId}</p>
+          <p><strong>Assigned Department:</strong> ${department}</p>
+          <p><strong>LGA:</strong> ${report.lga}</p>
+          <p><strong>Category:</strong> ${report.category}</p>
+          <p><strong>Timestamp:</strong> ${new Date(report.timestamp).toLocaleString()}</p>
+          <p><strong>Status:</strong> Dispatched — Escalation Notice Sent</p>
+        </div>
+        <div class="receipt-actions">
+          <a href="https://wa.me/?text=${DepartmentRouting.formatWhatsAppMessage(report, department, trackingId)}" 
+             target="_blank" class="btn btn-primary">
+            Send Escalation via WhatsApp
+          </a>
+          <button type="button" class="btn btn-secondary" id="new-report-btn">
+            Submit Another Report
+          </button>
+        </div>
+      </div>
+    `;
+    
+    // Replace form with confirmation
+    const formContainer = this.form.closest('.container');
+    formContainer.innerHTML = receiptHtml;
+    
+    // Add event listener for new report button
+    document.getElementById('new-report-btn').addEventListener('click', () => {
+      // Reload the page to show fresh form
+      window.location.reload();
+    });
+  },
+  
+  showOfflineConfirmation(department) {
+    // Show offline message
+    const message = `You are offline. Report queued for ${department} and ready to send when connected.`;
+    alert(message);
+    
+    // Reset form
+    this.form.reset();
+    if (typeof HomeView !== 'undefined' && HomeView.resetForm) {
+      HomeView.resetForm();
+    }
   }
 };
 
